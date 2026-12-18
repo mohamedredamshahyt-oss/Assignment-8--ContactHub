@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContactHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <div class="logo-box"><i class="bi bi-person-lines-fill"></i></div>
+        <div>
+          <h1 class="brand">Contact<span>Hub</span></h1>
+          <small class="muted">Smart Contact Manager</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-brand" id="addBtn">
+          <i class="bi bi-plus-lg"></i>
+          <span class="btn-text">Add Contact</span>
+        </button>
+        <i class="bi bi-bell-fill header-icon"></i>
+        <i class="bi bi-gear-fill header-icon"></i>
+        <img src="images/profile.png" alt="Profile" class="profile-img">
+      </div>
+    </div>
+  </header>
+  <main class="container main">
+    <section class="stats">
+      <div class="stat-card">
+        <div class="icon-box bg-blue"><i class="bi bi-people-fill"></i></div>
+        <div><small>TOTAL</small><h3 id="totalCount">0</h3></div>
+      </div>
+      <div class="stat-card">
+        <div class="icon-box bg-orange"><i class="bi bi-star-fill"></i></div>
+        <div><small>FAVORITES</small><h3 id="favCount">0</h3></div>
+      </div>
+      <div class="stat-card">
+        <div class="icon-box bg-red"><i class="bi bi-heart-pulse-fill"></i></div>
+        <div><small>EMERGENCY</small><h3 id="emgCount">0</h3></div>
+      </div>
+    </section>
+    <div class="layout">
+      <section>
+        <h2 class="title">All Contacts</h2>
+        <p class="muted">Manage and organize your <span id="subCount">0</span> contacts</p>
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input type="text" id="searchInput" placeholder="Search by name, phone, or email...">
+        </div>
+        <div class="contacts-grid" id="contactsList"></div>
+        <div id="emptyState" class="empty hidden">
+          <div class="empty-icon"><i class="bi bi-person-lines-fill"></i></div>
+          <h3>No contacts found</h3>
+          <p>Click "Add Contact" to get started</p>
+        </div>
+      </section>
+      <aside>
+        <div class="side-card">
+          <div class="side-head bg-orange-soft">
+            <div class="icon-box sm bg-orange"><i class="bi bi-star-fill"></i></div>
+            <div>
+              <h4>Favorites</h4>
+              <small class="muted">Quick access to starred contacts</small>
+            </div>
+          </div>
+          <div class="side-body" id="favList"></div>
+        </div>
+        <div class="side-card">
+          <div class="side-head bg-red-soft">
+            <div class="icon-box sm bg-red"><i class="bi bi-heart-pulse-fill"></i></div>
+            <div>
+              <h4>Emergency</h4>
+              <small class="muted">Important contacts for urgent calls</small>
+            </div>
+          </div>
+          <div class="side-body" id="emgList"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <div class="modal" id="contactModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add New Contact</h3>
+        <button type="button" class="close-btn" data-close><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="contactForm" novalidate>
+          <div class="photo-wrap">
+            <div class="avatar-preview" id="avatarPreview"><i class="bi bi-person-fill"></i></div>
+            <label class="btn btn-light btn-sm">
+              <i class="bi bi-camera-fill"></i> Change Photo
+              <input type="file" id="photoInput" accept="image/*" hidden>
+            </label>
+          </div>
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="name" placeholder="Enter full name">
+            <div class="error-msg">Name must be at least 3 letters (letters only).</div>
+          </div>
+          <div class="field">
+            <label>Phone Number <span class="req">*</span></label>
+            <input type="tel" id="phone" placeholder="e.g., 01012345678">
+            <div class="error-msg" id="phoneError">Enter a valid Egyptian number (e.g., 01012345678).</div>
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="name@example.com">
+            <div class="error-msg">Enter a valid email address.</div>
+          </div>
+          <div class="field">
+            <label>Address</label>
+            <input type="text" id="address" placeholder="Enter address">
+          </div>
+          <div class="field">
+            <label>Group</label>
+            <select id="group">
+              <option value="">Select a group</option>
+              <option>Family</option>
+              <option>Friends</option>
+              <option>Work</option>
+              <option>School</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Notes</label>
+            <textarea id="notes" rows="2" placeholder="Add notes about this contact"></textarea>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="isFav"> <i class="bi bi-star-fill star"></i> Favorite</label>
+            <label><input type="checkbox" id="isEmg"> <i class="bi bi-heart-pulse-fill heart"></i> Emergency</label>
+          </div>
+          <div class="form-btns">
+            <button type="button" class="btn btn-light" data-close>Cancel</button>
+            <button type="submit" class="btn btn-brand"><i class="bi bi-check-lg"></i> Save Contact</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <template id="cardTemplate">
+    <div class="contact-card">
+      <div class="card-body">
+        <div class="card-top">
+          <div class="avatar"></div>
+          <div>
+            <h4 class="card-name"></h4>
+            <div class="info-row">
+              <span class="mini-icon mi-blue"><i class="bi bi-telephone-fill"></i></span>
+              <span class="phone"></span>
+            </div>
+          </div>
+        </div>
+        <div class="info-row email-row">
+          <span class="mini-icon mi-purple"><i class="bi bi-envelope-fill"></i></span>
+          <span class="email" dir="auto"></span>
+        </div>
+        <div class="info-row address-row">
+          <span class="mini-icon mi-green"><i class="bi bi-geo-alt-fill"></i></span>
+          <span class="address" dir="auto"></span>
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a class="act-btn act-call"><i class="bi bi-telephone-fill"></i></a>
+        <a class="act-btn act-mail"><i class="bi bi-envelope-fill"></i></a>
+        <div class="actions-right">
+          <button class="act-btn btn-fav"><i class="bi bi-star"></i></button>
+          <button class="act-btn btn-emg"><i class="bi bi-heart"></i></button>
+          <button class="act-btn btn-edit"><i class="bi bi-pencil-fill"></i></button>
+          <button class="act-btn btn-delete"><i class="bi bi-trash-fill"></i></button>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template id="sideTemplate">
+    <div class="side-item">
+      <div class="avatar"></div>
+      <div>
+        <div class="side-name"></div>
+        <small class="muted side-phone"></small>
+      </div>
+    </div>
+  </template>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js"></script>
+</body>
+</html>
